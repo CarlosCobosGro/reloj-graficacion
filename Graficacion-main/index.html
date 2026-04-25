@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css"> <title>Graficacion</title>
+    <script src="script.js" defer></script>
+    <style>
+        /* Estilos básicos integrados para asegurar que se vea bien */
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #f4f4f9; margin: 0; padding: 20px; }
+        nav { margin-bottom: 20px; padding: 10px; background-color: #fff; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        button { margin: 5px; padding: 5px 10px; cursor: pointer; }
+        canvas { background-color: white; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border: 1px solid #ccc; }
+        footer { margin-top: 20px; font-size: 12px; color: #555; }
+        .hora-manual { margin-left: 15px; font-weight: bold; font-size: 14px; }
+        .input-hora { width: 40px; text-align: center; margin: 0 2px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Graficacion</h1>
+    </header>
+    
+    <nav>
+        <button onclick="drawPoint(100, 100)">punto</button>
+        <button onclick="drawLine(100, 100, 200, 200)">linea</button>
+        <button onclick="drawRectangle(100, 100, 200, 200)">rectangulo</button>
+        <button onclick="drawCircle(100, 100, 100, 'green')">circulo</button>
+        <button onclick="drawTriangle(100, 50, 200, 200, 50, 200, 'red', 'black', 2)">triangulo</button>
+        <button onclick="drawPolygon(
+            [
+                { x: 150, y: 50 },
+                { x: 250, y: 120 },
+                { x: 220, y: 220 },
+                { x: 80,  y: 220 },
+                { x: 50,  y: 120 }
+            ],
+            'lightgreen',
+            'green'
+        )">poligono</button>
+        <button onclick="drawText('Hola Canvas', 100, 100)">texto</button>
+        <button onclick="drawImage(100, 100, 200, 200)">imagen</button>
+        <button onclick="drawEstrella()">estrella</button>
+        <button onclick="clearCanvas()">limpiar</button>
+        <button onclick="drawReloj()">reloj (hora actual)</button>
+        
+        <span class="hora-manual">Hora Manual:</span>
+        <input type="number" id="inputH" class="input-hora" placeholder="H" min="0" max="23">
+        <input type="number" id="inputM" class="input-hora" placeholder="M" min="0" max="59">
+        <input type="number" id="inputS" class="input-hora" placeholder="S" min="0" max="59">
+        <button onclick="aplicarHoraManual()">ajustar hora</button>
+    </nav>
+    
+    <main>
+        <canvas id="myCanvas" width="600" height="600"></canvas>
+    </main>
+    
+    <footer>
+        <p>Derechos reservados &copy; 2026</p>
+        <p>Tecnologico de Tlajomulco</p>
+        <p>Materia: Graficacion</p>
+        <p>Profesor: Jose Angel Torres Rangel</p>
+    </footer>
+</body>
+</html>
